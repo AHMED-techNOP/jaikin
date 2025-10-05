@@ -1,8 +1,10 @@
+package src;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.List;
+
 public class Main extends JPanel {
     private static final int WIDTH = 700;
     private static final int HEIGHT = 700; 
@@ -21,11 +23,11 @@ public class Main extends JPanel {
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
-            requestFocusInWindow(); 
-            if (e.getButton() == MouseEvent.BUTTON1 && !anim) {
-               pts.add(new Point(e.getX(), e.getY()));
-               repaint();
-            }
+                requestFocusInWindow(); 
+                if (e.getButton() == MouseEvent.BUTTON1 && !anim) {
+                    pts.add(new Point(e.getX(), e.getY()));
+                    repaint();
+                }
             }
         });
         
@@ -81,7 +83,6 @@ public class Main extends JPanel {
         
         g2d.setColor(Color.WHITE);
         g2d.setFont(new Font("Arial", Font.PLAIN, 20));
-       
         
         if (!anim) {
             g2d.setStroke(new BasicStroke(1));
@@ -116,51 +117,5 @@ public class Main extends JPanel {
             frame.setVisible(true);
             panel.requestFocusInWindow();
         });
-    }
-}
-
-class Point {
-    float x, y;
-    
-    public Point(float x, float y) {
-        this.x = x;
-        this.y = y;
-    }
-    
-    public Point(Point other) {
-        this.x = other.x;
-        this.y = other.y;
-    }
-}
-
-class Chaikin {
-    public static List<Point> chaikin(List<Point> points) {
-        if (points.size() < 3) {
-            return new ArrayList<>(points);
-        }
-        
-        List<Point> a = new ArrayList<>();
-        a.add(new Point(points.get(0)));
-        
-        for (int i = 0; i < points.size() - 1; i++) {
-            Point p1 = points.get(i);
-            Point p2 = points.get(i + 1);
-            
-            Point q = new Point(
-                p1.x * 0.75f + p2.x * 0.25f,
-                p1.y * 0.75f + p2.y * 0.25f
-            );
-            
-            Point r = new Point(
-                p1.x * 0.25f + p2.x * 0.75f,
-                p1.y * 0.25f + p2.y * 0.75f
-            );
-            
-            a.add(q);
-            a.add(r);
-        }
-        
-        a.add(new Point(points.get(points.size() - 1)));
-        return a;
     }
 }
